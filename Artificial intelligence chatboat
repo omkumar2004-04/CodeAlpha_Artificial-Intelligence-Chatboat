@@ -1,0 +1,59 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ChatBot bot = new ChatBot();
+        System.out.println("🤖 Bot: Hello! I'm your Java-based AI chatbot. Type 'exit' to quit.");
+        
+        while (true) {
+            System.out.print("You: ");
+            String input = sc.nextLine();
+            if (input.equalsIgnoreCase("exit")) {
+                System.out.println("🤖 Bot: Goodbye! Have a nice day.");
+                break;
+            }
+            System.out.println("🤖 Bot: " + bot.getResponse(input));
+        }
+    }
+}
+
+class ChatBot {
+    private Map<String, String> faq;
+
+    ChatBot() {
+        faq = new HashMap<>();
+        // Predefined FAQ training
+        faq.put("what is ai", "Artificial Intelligence is the simulation of human intelligence in machines.");
+        faq.put("what is machine learning", "Machine Learning is a subset of AI that learns from data.");
+        faq.put("what is oop", "OOP (Object Oriented Programming) organizes code into objects (classes).");
+        faq.put("what is chatbot", "A chatbot is a program that simulates conversation with users.");
+    }
+
+    public String getResponse(String input) {
+        String user = input.toLowerCase();
+
+        // Rule-based responses
+        if (user.contains("hello") || user.contains("hi")) {
+            return "Hello! How can I help you today?";
+        } else if (user.contains("bye")) {
+            return "Bye! Take care.";
+        } else if (user.contains("thank")) {
+            return "You're welcome!";
+        } else if (user.contains("time")) {
+            return "Sorry, I can't tell the exact time here.";
+        } else if (user.contains("date")) {
+            return "Sorry, I can't tell the exact date here.";
+        }
+
+        // FAQ match
+        for (String q : faq.keySet()) {
+            if (user.contains(q)) {
+                return faq.get(q);
+            }
+        }
+
+        // Default fallback
+        return "I'm not sure about that. Try asking about AI, ML, OOP, or chatbot.";
+    }
+}
